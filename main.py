@@ -8,7 +8,7 @@ conn = sqlite3.connect('database.db')
 c = conn.cursor()
 c.execute('CREATE TABLE IF NOT EXISTS banking (ID INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR(256), pin VARCHAR(256),  balance INTEGER, loan INTEGER, interest INTEGER)')
 conn.close()
-app = Flask('')
+app = Flask(__name__)
 app.secret_key = "abc"
 
 @app.route("/", methods=["GET", "POST"])
